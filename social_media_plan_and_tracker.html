@@ -1,0 +1,388 @@
+
+<style>
+:root{
+--c-ig:#FBEAF0;--ct-ig:#72243E;
+--c-fb:#E6F1FB;--ct-fb:#0C447C;
+--c-pin:#FCEBEB;--ct-pin:#791F1F;
+--c-li:#E6F1FB;--ct-li:#042C53;
+--c-tw:#F1EFE8;--ct-tw:#444441;
+--c-tt:#E1F5EE;--ct-tt:#085041;
+--c-s1:#EEEDFE;--ct-s1:#3C3489;
+--c-s2:#FAEEDA;--ct-s2:#633806;
+}
+@media(prefers-color-scheme:dark){:root{
+--c-ig:#4B1528;--ct-ig:#F4C0D1;
+--c-fb:#042C53;--ct-fb:#B5D4F4;
+--c-pin:#501313;--ct-pin:#F7C1C1;
+--c-li:#042C53;--ct-li:#85B7EB;
+--c-tw:#2C2C2A;--ct-tw:#D3D1C7;
+--c-tt:#04342C;--ct-tt:#9FE1CB;
+--c-s1:#26215C;--ct-s1:#CECBF6;
+--c-s2:#412402;--ct-s2:#FAC775;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem}
+.tb{padding:10px 22px;border:none;border-bottom:2px solid transparent;background:none;font-size:14px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);transition:color 0.15s}
+.tb.on{color:var(--color-text-primary);font-weight:500;border-bottom-color:var(--color-text-primary)}
+.badge{display:inline-block;padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;margin:2px}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:1.5rem}
+.day{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 10px;background:var(--color-background-primary);min-height:145px}
+.dh{font-size:10px;font-weight:500;letter-spacing:0.07em;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase}
+.dim{background:var(--color-background-secondary);border-style:dashed}
+.sd{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:var(--color-background-secondary)}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;text-align:center}
+.sn{font-size:22px;font-weight:500;color:var(--color-text-primary);display:block}
+.sl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em}
+.add-btn{padding:8px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:none;font-size:13px;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans);margin-bottom:1rem}
+.add-btn:hover{background:var(--color-background-secondary)}
+.fp{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:1.5rem;display:none}
+.fr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.fr2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:flex-end;margin-bottom:4px}
+.fl{display:flex;flex-direction:column;gap:4px}
+.fl label{font-size:11px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.fl input,.fl select{font-size:13px;font-family:var(--font-sans)}
+.sb{padding:8px 18px;border:none;background:var(--color-text-primary);color:var(--color-background-primary);border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;font-family:var(--font-sans)}
+.cb{padding:8px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:none;font-size:13px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{text-align:left;padding:8px 10px;color:var(--color-text-secondary);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+td{padding:10px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.cc{text-align:center}
+input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--color-text-primary)}
+.di{font-size:12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:3px 6px;background:transparent;color:var(--color-text-primary);width:126px;font-family:var(--font-sans)}
+.del{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:16px;padding:2px 5px;line-height:1}
+.del:hover{color:var(--color-text-primary)}
+.es{text-align:center;padding:2.5rem;color:var(--color-text-secondary);font-size:13px}
+.ptbl{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.5rem}
+ptbl-th{padding:10px 14px;text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;background:var(--color-background-secondary)}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+
+<h2 class="sr-only">Social media posting schedule and content approval tracker</h2>
+
+<div style="padding:1rem 0;font-family:var(--font-sans)">
+
+<div class="tabs">
+  <button class="tb on" id="tb1" onclick="sw('sched')">Schedule</button>
+  <button class="tb" id="tb2" onclick="sw('track')">Content tracker</button>
+</div>
+
+<div id="sched">
+  <div class="week-grid">
+
+    <div class="day">
+      <div class="dh">Monday</div>
+      <span class="badge" style="background:var(--c-s1);color:var(--ct-s1);display:block;margin-bottom:8px">Series 1 — info</span>
+      <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px">
+        <span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span>
+        <span class="badge" style="background:var(--c-fb);color:var(--ct-fb)">FB</span>
+        <span class="badge" style="background:var(--c-li);color:var(--ct-li)">LI</span>
+        <span class="badge" style="background:var(--c-tt);color:var(--ct-tt)">TT</span>
+      </div>
+      <div style="font-size:10px;color:var(--color-text-secondary);line-height:1.4">Carousel · Reel · Cross-post</div>
+    </div>
+
+    <div class="day dim">
+      <div class="dh">Tuesday</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">No post</div>
+    </div>
+
+    <div class="day">
+      <div class="dh">Wednesday</div>
+      <span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary);display:block;margin-bottom:8px;border:0.5px solid var(--color-border-tertiary)">Regular content</span>
+      <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px">
+        <span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span>
+        <span class="badge" style="background:var(--c-pin);color:var(--ct-pin)">PIN</span>
+        <span class="badge" style="background:var(--c-tw);color:var(--ct-tw)">TW</span>
+        <span class="badge" style="background:var(--c-tt);color:var(--ct-tt)">TT</span>
+      </div>
+      <div style="font-size:10px;color:var(--color-text-secondary);line-height:1.4">Project spotlight · Tip</div>
+    </div>
+
+    <div class="day">
+      <div class="dh">Thursday</div>
+      <span class="badge" style="background:var(--c-s2);color:var(--ct-s2);display:block;margin-bottom:8px">Series 2</span>
+      <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px">
+        <span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span>
+        <span class="badge" style="background:var(--c-fb);color:var(--ct-fb)">FB</span>
+        <span class="badge" style="background:var(--c-li);color:var(--ct-li)">LI</span>
+      </div>
+      <div style="font-size:10px;color:var(--color-text-secondary);line-height:1.4">Carousel · Article</div>
+    </div>
+
+    <div class="day sd">
+      <div style="font-size:18px">&#127909;</div>
+      <div class="dh" style="margin-bottom:0">Friday</div>
+      <div style="font-size:11px;color:var(--color-text-secondary)">Shoot day</div>
+      <div style="font-size:10px;color:var(--color-text-secondary)">Bulk capture</div>
+    </div>
+
+    <div class="day">
+      <div class="dh">Saturday</div>
+      <span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary);display:block;margin-bottom:8px;border:0.5px solid var(--color-border-tertiary)">Optional · 4th post</span>
+      <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px">
+        <span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span>
+        <span class="badge" style="background:var(--c-pin);color:var(--ct-pin)">PIN</span>
+      </div>
+      <div style="font-size:10px;color:var(--color-text-secondary);line-height:1.4">Stories · Lifestyle pin</div>
+    </div>
+
+    <div class="day dim">
+      <div class="dh">Sunday</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">No post</div>
+    </div>
+
+  </div>
+
+  <div class="ptbl">
+    <table style="border-radius:0">
+      <thead>
+        <tr style="background:var(--color-background-secondary)">
+          <th style="padding:10px 14px;width:14%">Day</th>
+          <th style="padding:10px 14px;width:14%">Type</th>
+          <th style="padding:10px 14px;width:32%">Platforms</th>
+          <th style="padding:10px 14px;width:26%">Format</th>
+          <th style="padding:10px 14px;width:14%">Best time (GST)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:11px 14px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary)">Monday</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-s1);color:var(--ct-s1)">Series 1</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span><span class="badge" style="background:var(--c-fb);color:var(--ct-fb)">FB</span><span class="badge" style="background:var(--c-li);color:var(--ct-li)">LI</span><span class="badge" style="background:var(--c-tt);color:var(--ct-tt)">TT</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">Carousel · Reel · Video</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">9:00 – 11:00 AM</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary)">Wednesday</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)">Regular</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span><span class="badge" style="background:var(--c-pin);color:var(--ct-pin)">PIN</span><span class="badge" style="background:var(--c-tw);color:var(--ct-tw)">TW</span><span class="badge" style="background:var(--c-tt);color:var(--ct-tt)">TT</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">Reel · Pin · Thread · Short-form</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">6:00 – 8:00 PM</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary)">Thursday</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-s2);color:var(--ct-s2)">Series 2</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span><span class="badge" style="background:var(--c-fb);color:var(--ct-fb)">FB</span><span class="badge" style="background:var(--c-li);color:var(--ct-li)">LI</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">Carousel · Static · Article</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">12:00 – 2:00 PM</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary)">Friday</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)" colspan="4"><span style="font-size:12px;color:var(--color-text-secondary)">Shoot day — bulk content capture for the coming week. No publishing.</span></td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary)">Saturday</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)">Optional</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary)"><span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG</span><span class="badge" style="background:var(--c-pin);color:var(--ct-pin)">PIN</span></td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">Story · Lifestyle pin</td>
+          <td style="padding:11px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">10:00 AM – 12:00 PM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="leg">
+    <div style="font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;width:100%;margin-bottom:2px">Platform key</div>
+    <span class="badge" style="background:var(--c-ig);color:var(--ct-ig)">IG — Instagram</span>
+    <span class="badge" style="background:var(--c-fb);color:var(--ct-fb)">FB — Facebook</span>
+    <span class="badge" style="background:var(--c-pin);color:var(--ct-pin)">PIN — Pinterest</span>
+    <span class="badge" style="background:var(--c-li);color:var(--ct-li)">LI — LinkedIn</span>
+    <span class="badge" style="background:var(--c-tw);color:var(--ct-tw)">TW — Twitter / X</span>
+    <span class="badge" style="background:var(--c-tt);color:var(--ct-tt)">TT — TikTok</span>
+  </div>
+</div>
+
+<div id="track" style="display:none">
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1.5rem">
+    <div class="sc"><span class="sn" id="s-total">0</span><span class="sl">Total</span></div>
+    <div class="sc"><span class="sn" id="s-edited">0</span><span class="sl">Edited</span></div>
+    <div class="sc"><span class="sn" id="s-sent">0</span><span class="sl">Sent</span></div>
+    <div class="sc"><span class="sn" id="s-approved">0</span><span class="sl">Approved</span></div>
+    <div class="sc"><span class="sn" id="s-posted">0</span><span class="sl">Posted</span></div>
+  </div>
+
+  <button class="add-btn" onclick="toggleForm()">+ Add content item</button>
+
+  <div class="fp" id="fp">
+    <div class="fr">
+      <div class="fl">
+        <label>Content title</label>
+        <input type="text" id="f-title" placeholder="e.g. Marble kitchen — 5 design tips">
+      </div>
+      <div class="fl">
+        <label>Platform</label>
+        <select id="f-platform">
+          <option value="IG">Instagram</option>
+          <option value="FB">Facebook</option>
+          <option value="PIN">Pinterest</option>
+          <option value="LI">LinkedIn</option>
+          <option value="TW">Twitter / X</option>
+          <option value="TT">TikTok</option>
+          <option value="Multi">Multi-platform</option>
+        </select>
+      </div>
+      <div class="fl">
+        <label>Content type</label>
+        <select id="f-type">
+          <option value="series1">Series 1 (Info)</option>
+          <option value="series2">Series 2</option>
+          <option value="regular">Regular</option>
+          <option value="optional">Optional / 4th post</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr2">
+      <div class="fl">
+        <label>Week of (pick any date in that week)</label>
+        <input type="date" id="f-week" style="font-size:13px;max-width:200px">
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="sb" onclick="addItem()">Add item</button>
+        <button class="cb" onclick="toggleForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <colgroup>
+        <col style="width:22%">
+        <col style="width:10%">
+        <col style="width:11%">
+        <col style="width:10%">
+        <col style="width:7%">
+        <col style="width:7%">
+        <col style="width:8%">
+        <col style="width:17%">
+        <col style="width:5%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Platform</th>
+          <th>Type</th>
+          <th>Week of</th>
+          <th class="cc">Edited</th>
+          <th class="cc">Sent</th>
+          <th class="cc">Approved</th>
+          <th>Date posted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<script>
+var items=[];
+
+function getWeekLabel(d){
+  if(!d)return'—';
+  var dt=new Date(d+'T00:00:00');
+  var day=dt.getDay();
+  var diff=dt.getDate()-day+(day===0?-6:1);
+  var mon=new Date(dt.setDate(diff));
+  return mon.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});
+}
+
+async function load(){
+  try{var r=await window.storage.get('smtracker-v1');if(r&&r.value)items=JSON.parse(r.value);}catch(e){items=[];}
+  render();
+}
+
+async function save(){
+  try{await window.storage.set('smtracker-v1',JSON.stringify(items));}catch(e){}
+}
+
+function sw(tab){
+  document.getElementById('sched').style.display=tab==='sched'?'block':'none';
+  document.getElementById('track').style.display=tab==='track'?'block':'none';
+  document.getElementById('tb1').className='tb'+(tab==='sched'?' on':'');
+  document.getElementById('tb2').className='tb'+(tab==='track'?' on':'');
+}
+
+function toggleForm(){
+  var fp=document.getElementById('fp');
+  fp.style.display=fp.style.display==='block'?'none':'block';
+}
+
+function addItem(){
+  var t=document.getElementById('f-title').value.trim();
+  if(!t)return;
+  items.push({id:Date.now()+'',title:t,platform:document.getElementById('f-platform').value,type:document.getElementById('f-type').value,week:document.getElementById('f-week').value,edited:false,sent:false,approved:false,datePosted:''});
+  save();render();
+  document.getElementById('f-title').value='';
+  document.getElementById('fp').style.display='none';
+}
+
+function tog(id,field){
+  var item=items.find(function(x){return x.id===id});
+  if(!item)return;
+  item[field]=!item[field];
+  save();render();
+}
+
+function setDate(id,val){
+  var item=items.find(function(x){return x.id===id});
+  if(!item)return;
+  item.datePosted=val;
+  save();render();
+}
+
+function del(id){
+  items=items.filter(function(x){return x.id!==id});
+  save();render();
+}
+
+var PBADGE={
+  IG:{b:'var(--c-ig)',t:'var(--ct-ig)',l:'IG'},
+  FB:{b:'var(--c-fb)',t:'var(--ct-fb)',l:'FB'},
+  PIN:{b:'var(--c-pin)',t:'var(--ct-pin)',l:'PIN'},
+  LI:{b:'var(--c-li)',t:'var(--ct-li)',l:'LI'},
+  TW:{b:'var(--c-tw)',t:'var(--ct-tw)',l:'TW'},
+  TT:{b:'var(--c-tt)',t:'var(--ct-tt)',l:'TT'},
+  Multi:{b:'var(--color-background-secondary)',t:'var(--color-text-secondary)',l:'Multi'}
+};
+var TBADGE={
+  series1:{b:'var(--c-s1)',t:'var(--ct-s1)',l:'Series 1'},
+  series2:{b:'var(--c-s2)',t:'var(--ct-s2)',l:'Series 2'},
+  regular:{b:'var(--color-background-secondary)',t:'var(--color-text-secondary)',l:'Regular'},
+  optional:{b:'var(--color-background-secondary)',t:'var(--color-text-secondary)',l:'Optional'}
+};
+
+function pbadge(p){var s=PBADGE[p]||PBADGE.Multi;return'<span class="badge" style="background:'+s.b+';color:'+s.t+'">'+s.l+'</span>';}
+function tbadge(t){var s=TBADGE[t]||TBADGE.regular;return'<span class="badge" style="background:'+s.b+';color:'+s.t+';border:0.5px solid var(--color-border-tertiary)">'+s.l+'</span>';}
+
+function render(){
+  document.getElementById('s-total').textContent=items.length;
+  document.getElementById('s-edited').textContent=items.filter(function(x){return x.edited}).length;
+  document.getElementById('s-sent').textContent=items.filter(function(x){return x.sent}).length;
+  document.getElementById('s-approved').textContent=items.filter(function(x){return x.approved}).length;
+  document.getElementById('s-posted').textContent=items.filter(function(x){return x.datePosted}).length;
+  var tb=document.getElementById('tbody');
+  if(!items.length){tb.innerHTML='<tr><td colspan="9" class="es">No content items yet — add your first above.</td></tr>';return;}
+  tb.innerHTML=items.map(function(item){
+    var dis=!item.approved?' disabled style="opacity:0.35"':'';
+    return'<tr>'+
+      '<td title="'+item.title+'" style="font-weight:'+(item.approved?500:400)+'">'+item.title+'</td>'+
+      '<td>'+pbadge(item.platform)+'</td>'+
+      '<td>'+tbadge(item.type)+'</td>'+
+      '<td style="font-size:12px;color:var(--color-text-secondary)">'+getWeekLabel(item.week)+'</td>'+
+      '<td class="cc"><input type="checkbox" '+(item.edited?'checked':'')+' onchange="tog(\''+item.id+'\',\'edited\')"></td>'+
+      '<td class="cc"><input type="checkbox" '+(item.sent?'checked':'')+' onchange="tog(\''+item.id+'\',\'sent\')"></td>'+
+      '<td class="cc"><input type="checkbox" '+(item.approved?'checked':'')+' onchange="tog(\''+item.id+'\',\'approved\')"></td>'+
+      '<td><input type="date" class="di" value="'+(item.datePosted||'')+'" onchange="setDate(\''+item.id+'\',this.value)"'+dis+'></td>'+
+      '<td><button class="del" onclick="del(\''+item.id+'\')" title="Remove">&#215;</button></td>'+
+    '</tr>';
+  }).join('');
+}
+
+load();
+</script>
